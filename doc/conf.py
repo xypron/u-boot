@@ -133,6 +133,9 @@ autosectionlabel_maxdepth = 2
 
 extensions.append("sphinx.ext.imgmath")
 
+# Convert images LaTeX cannot include (e.g. SVG) for the PDF output
+extensions.append("sphinx.ext.imgconverter")
+
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
 

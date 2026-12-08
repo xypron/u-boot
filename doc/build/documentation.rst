@@ -15,6 +15,8 @@ modules), the following dependencies are needed to build the documentation:
 
 * imagemagick
 
+* librsvg (used by ImageMagick to convert SVG images)
+
 * texinfo (if building the `Infodoc documentation`_)
 
 When submitting patches for documentation always build with KDOC_WERROR=1 to
