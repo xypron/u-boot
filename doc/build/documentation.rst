@@ -22,11 +22,11 @@ modules), the following dependencies are needed to build the documentation:
 When submitting patches for documentation always build with KDOC_WERROR=1 to
 treat warnings as errors.
 
-HTML documentation
+Python environment
 ------------------
 
-The *htmldocs* target is used to build the HTML documentation. It uses the
-`Read the Docs Sphinx theme <https://sphinx-rtd-theme.readthedocs.io/en/stable/>`_.
+The documentation targets below must be run from a Python environment with
+the build requirements installed:
 
 .. code-block:: bash
 
@@ -37,10 +37,17 @@ The *htmldocs* target is used to build the HTML documentation. It uses the
     # Install build requirements
     python3 -m pip install -r doc/sphinx/requirements.txt \
         -r test/py/requirements.txt
+
+HTML documentation
+------------------
+
+The *htmldocs* target is used to build the HTML documentation. It uses the
+`Read the Docs Sphinx theme <https://sphinx-rtd-theme.readthedocs.io/en/stable/>`_.
+
+.. code-block:: bash
+
     # Build the documentation
     make htmldocs
-    # Deactivate the Python environment
-    deactivate
     # Display the documentation in a graphical web browser
     x-www-browser doc/output/index.html
 
@@ -54,17 +61,8 @@ The *infodocs* target builds both a texinfo and an info file:
 
 .. code-block:: bash
 
-    # Create Python environment 'myenv'
-    python3 -m venv myenv
-    # Activate the Python environment
-    . myenv/bin/activate
-    # Install build requirements
-    python3 -m pip install -r doc/sphinx/requirements.txt \
-        -r test/py/requirements.txt
     # Build the documentation
     make infodocs
-    # Deactivate the Python environment
-    deactivate
     # Display the documentation
     info doc/output/texinfo/u-boot.info
 
@@ -80,17 +78,8 @@ to the dependencies above, it needs:
 
 .. code-block:: bash
 
-    # Create Python environment 'myenv'
-    python3 -m venv myenv
-    # Activate the Python environment
-    . myenv/bin/activate
-    # Install build requirements
-    python3 -m pip install -r doc/sphinx/requirements.txt \
-        -r test/py/requirements.txt
     # Build the documentation
     make pdfdocs
-    # Deactivate the Python environment
-    deactivate
 
 The PDF files are in directory *doc/output/latex*.
 
@@ -101,16 +90,16 @@ To build only the texinfo documentation the *texinfodocs* target is used:
 
 .. code-block:: bash
 
-    # Create Python environment 'myenv'
-    python3 -m venv myenv
-    # Activate the Python environment
-    . myenv/bin/activate
-    # Install build requirements
-    python3 -m pip install -r doc/sphinx/requirements.txt \
-        -r test/py/requirements.txt
     # Build the documentation
     make texinfodocs
-    # Deactivate the Python environment
-    deactivate
 
 The output is in file *doc/output/texinfo/u-boot.texi*.
+
+Leaving the Python environment
+------------------------------
+
+Once done with building the documentation, deactivate the Python environment:
+
+.. code-block:: bash
+
+    deactivate
