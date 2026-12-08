@@ -71,10 +71,12 @@ The *infodocs* target builds both a texinfo and an info file:
 PDF documentation
 -----------------
 
-The *pdfdocs* target is meant to be used to build PDF documenation.
-As v2023.01 it fails with 'LaTeX Error: Too deeply nested'.
+The *pdfdocs* target builds the PDF documentation with XeLaTeX. In addition
+to the dependencies above, it needs:
 
-We can use texi2pdf instead:
+* XeLaTeX and the LaTeX packages used by Sphinx
+
+* the DejaVu fonts
 
 .. code-block:: bash
 
@@ -86,11 +88,11 @@ We can use texi2pdf instead:
     python3 -m pip install -r doc/sphinx/requirements.txt \
         -r test/py/requirements.txt
     # Build the documentation
-    make texinfodocs
+    make pdfdocs
     # Deactivate the Python environment
     deactivate
-    # Convert to PDF
-    texi2pdf doc/output/texinfo/u-boot.texi
+
+The PDF files are in directory *doc/output/latex*.
 
 Texinfo documentation
 ---------------------
