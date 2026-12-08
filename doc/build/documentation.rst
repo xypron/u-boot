@@ -5,8 +5,9 @@ Building documentation
 
 The U-Boot documentation is based on the Sphinx documentation generator.
 
-In addition to the Python packages listed in ``doc/sphinx/requirements.txt``,
-the following dependencies are needed to build the documentation:
+In addition to the Python packages listed in ``doc/sphinx/requirements.txt``
+and ``test/py/requirements.txt`` (needed by autodoc to import the pytest
+modules), the following dependencies are needed to build the documentation:
 
 * fontconfig
 
@@ -32,7 +33,8 @@ The *htmldocs* target is used to build the HTML documentation. It uses the
     # Activate the Python environment
     . myenv/bin/activate
     # Install build requirements
-    python3 -m pip install -r doc/sphinx/requirements.txt
+    python3 -m pip install -r doc/sphinx/requirements.txt \
+        -r test/py/requirements.txt
     # Build the documentation
     make htmldocs
     # Deactivate the Python environment
@@ -55,7 +57,8 @@ The *infodocs* target builds both a texinfo and an info file:
     # Activate the Python environment
     . myenv/bin/activate
     # Install build requirements
-    python3 -m pip install -r doc/sphinx/requirements.txt
+    python3 -m pip install -r doc/sphinx/requirements.txt \
+        -r test/py/requirements.txt
     # Build the documentation
     make infodocs
     # Deactivate the Python environment
@@ -78,7 +81,8 @@ We can use texi2pdf instead:
     # Activate the Python environment
     . myenv/bin/activate
     # Install build requirements
-    python3 -m pip install -r doc/sphinx/requirements.txt
+    python3 -m pip install -r doc/sphinx/requirements.txt \
+        -r test/py/requirements.txt
     # Build the documentation
     make texinfodocs
     # Deactivate the Python environment
@@ -98,7 +102,8 @@ To build only the texinfo documentation the *texinfodocs* target is used:
     # Activate the Python environment
     . myenv/bin/activate
     # Install build requirements
-    python3 -m pip install -r doc/sphinx/requirements.txt
+    python3 -m pip install -r doc/sphinx/requirements.txt \
+        -r test/py/requirements.txt
     # Build the documentation
     make texinfodocs
     # Deactivate the Python environment
