@@ -360,6 +360,10 @@ latex_elements = {
     # Latex figure (float) alignment
     #'figure_align': 'htbp',
 
+    # Some of our authors are fond of deep nesting; tell latex to
+    # cope.
+    'maxlistdepth': '10',
+
     # Don't mangle with UTF-8 chars
     'inputenc': '',
     'utf8extra': '',
